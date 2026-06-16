@@ -123,356 +123,187 @@ El participante que recibirá este proyecto los debe encontrar y resolver él mi
 
 INPUT
 Aquí está la cadena con los archivos:
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+// === ARCHIVO: src/main/java/com/fintech/transactions/domain/Transaction.java ===
+package com.fintech.transactions.domain;
 
-@SpringBootApplication
-public class OrdersApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(OrdersApplication.class, args);
+public class Transaction {
+    private String id;
+    private String accountNumber;
+    private double amount;
+    private String currency;
+    private String timestamp;
+
+    public Transaction(String id, String accountNumber, double amount, String currency, String timestamp) {
+        this.id = id;
+        this.accountNumber = accountNumber;
+        this.amount = amount;
+        this.currency = currency;
+        this.timestamp = timestamp;
     }
-}
 
-// === ARCHIVO: src/main/resources/application.properties ===
-spring.datasource.url=jdbc:h2:mem:testdb
-spring.datasource.driverClassName=org.h2.Driver
-spring.datasource.username=sa
-spring.datasource.password=
-spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
-
-// === ARCHIVO: src/main/java/com/pragma/orders/domain/Order.java ===
-package com.pragma.orders.domain;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-@Entity
-public class Order {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String customerName;
-    private String productName;
-    private int quantity;
-
-    // Getters and setters
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public String getAccountNumber() {
+        return accountNumber;
     }
 
-    public String getCustomerName() {
-        return customerName;
+    public double getAmount() {
+        return amount;
     }
 
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
+    public String getCurrency() {
+        return currency;
     }
 
-    public String getProductName() {
-        return productName;
-    }
-
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public String getTimestamp() {
+        return timestamp;
     }
 }
 
-// === ARCHIVO: src/main/java/com/pragma/orders/application/OrderService.java ===
-package com.pragma.orders.application;
+// === ARCHIVO: src/main/java/com/fintech/transactions/application/TransactionService.java ===
+package com.fintech.transactions.application;
 
-import com.pragma.orders.domain.Order;
-import com.pragma.orders.infrastructure.OrderRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.fintech.transactions.domain.Transaction;
+import com.fintech.transactions.infrastructure.TransactionRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class OrderService {
-    @Autowired
-    private OrderRepository orderRepository;
+public class TransactionService {
+    private final TransactionRepository transactionRepository;
 
-    public Order createOrder(Order order) {
-        return orderRepository.save(order);
+    public TransactionService(TransactionRepository transactionRepository) {
+        this.transactionRepository = transactionRepository;
     }
 
-    public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+    public Transaction saveTransaction(Transaction transaction) {
+        return transactionRepository.save(transaction);
     }
 
-    public Order getOrderById(Long id) {
-        return orderRepository.findById(id).orElse(null);
-    }
-
-    public Order updateOrder(Long id, Order order) {
-        Order existingOrder = orderRepository.findById(id).orElse(null);
-        if (existingOrder!= null) {
-            existingOrder.setCustomerName(order.getCustomerName());
-            existingOrder.setProductName(order.getProductName());
-            existingOrder.setQuantity(order.getQuantity());
-            return orderRepository.save(existingOrder);
-        }
-        return null;
-    }
-
-    public void deleteOrder(Long id) {
-        orderRepository.deleteById(id);
+    public List<Transaction> getAllTransactions() {
+        return transactionRepository.findAll();
     }
 }
 
-// === ARCHIVO: src/main/java/com/pragma/orders/infrastructure/OrderRepository.java ===
-package com.pragma.orders.infrastructure;
+// === ARCHIVO: src/main/java/com/fintech/transactions/infrastructure/TransactionRepository.java ===
+package com.fintech.transactions.infrastructure;
 
-import com.pragma.orders.domain.Order;
+import com.fintech.transactions.domain.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface OrderRepository extends JpaRepository<Order, Long> {
+public interface TransactionRepository extends JpaRepository<Transaction, String> {
 }
 
-// === ARCHIVO: src/test/java/com/pragma/orders/application/OrderServiceTest.java ===
-package com.pragma.orders.application;
+// === ARCHIVO: src/test/java/com/fintech/transactions/TransactionServiceTest.java ===
+package com.fintech.transactions;
 
-import com.pragma.orders.domain.Order;
-import com.pragma.orders.infrastructure.OrderRepository;
-import org.junit.jupiter.api.BeforeEach;
+import com.fintech.transactions.application.TransactionService;
+import com.fintech.transactions.domain.Transaction;
+import com.fintech.transactions.infrastructure.TransactionRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
-class OrderServiceTest {
-
+public class TransactionServiceTest {
     @Mock
-    private OrderRepository orderRepository;
+    private TransactionRepository transactionRepository;
 
     @InjectMocks
-    private OrderService orderService;
+    private TransactionService transactionService;
 
-    @BeforeEach
-    void setUp() {
+    public TransactionServiceTest() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    void testCreateOrder() {
-        Order order = new Order();
-        order.setCustomerName("John Doe");
-        order.setProductName("Product 1");
-        order.setQuantity(10);
-
-        when(orderRepository.save(order)).thenReturn(order);
-
-        Order createdOrder = orderService.createOrder(order);
-
-        assertNotNull(createdOrder);
-        assertEquals("John Doe", createdOrder.getCustomerName());
+    public void testSaveTransaction() {
+        Transaction transaction = new Transaction("1", "1234567890", 100.0, "USD", "2024-06-12T10:00:00Z");
+        when(transactionRepository.save(transaction)).thenReturn(transaction);
+        Transaction savedTransaction = transactionService.saveTransaction(transaction);
+        assertEquals(transaction, savedTransaction);
     }
 
     @Test
-    void testGetAllOrders() {
-        Order order1 = new Order();
-        order1.setCustomerName("John Doe");
-        order1.setProductName("Product 1");
-        order1.setQuantity(10);
-
-        Order order2 = new Order();
-        order2.setCustomerName("Jane Doe");
-        order2.setProductName("Product 2");
-        order2.setQuantity(20);
-
-        when(orderRepository.findAll()).thenReturn(Arrays.asList(order1, order2));
-
-        List<Order> orders = orderService.getAllOrders();
-
-        assertEquals(2, orders.size());
-        assertEquals("John Doe", orders.get(0).getCustomerName());
-        assertEquals("Jane Doe", orders.get(1).getCustomerName());
-    }
-
-    @Test
-    void testGetOrderById() {
-        Order order = new Order();
-        order.setId(1L);
-        order.setCustomerName("John Doe");
-        order.setProductName("Product 1");
-        order.setQuantity(10);
-
-        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
-
-        Order foundOrder = orderService.getOrderById(1L);
-
-        assertNotNull(foundOrder);
-        assertEquals(1L, foundOrder.getId());
-        assertEquals("John Doe", foundOrder.getCustomerName());
+    public void testGetAllTransactions() {
+        Transaction transaction1 = new Transaction("1", "1234567890", 100.0, "USD", "2024-06-12T10:00:00Z");
+        Transaction transaction2 = new Transaction("2", "0987654321", 200.0, "EUR", "2024-06-12T11:00:00Z");
+        List<Transaction> transactions = Arrays.asList(transaction1, transaction2);
+        when(transactionRepository.findAll()).thenReturn(transactions);
+        List<Transaction> result = transactionService.getAllTransactions();
+        assertEquals(transactions, result);
     }
 }
 
-// === ARCHIVO: src/test/java/com/pragma/orders/domain/OrderTest.java ===
-package com.pragma.orders.domain;
+// === ARCHIVO: src/main/resources/application.yml ===
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+// === ARCHIVO: src/main/resources/db/changelog/db.changelog-master.xml ===
+<?xml version="1.1" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="1" author="fintech">
+        <createTable tableName="transaction">
+            <column name="id" type="VARCHAR(255)" primaryKey="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_number" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="timestamp" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-class OrderTest {
-
-    private Order order;
-
-    @BeforeEach
-    void setUp() {
-        order = new Order();
-        order.setCustomerName("John Doe");
-        order.setProductName("Product 1");
-        order.setQuantity(10);
-    }
-
-    @Test
-    void testGetCustomerName() {
-        assertEquals("John Doe", order.getCustomerName());
-    }
-
-    @Test
-    void testGetProductName() {
-        assertEquals("Product 1", order.getProductName());
-    }
-
-    @Test
-    void testGetQuantity() {
-        assertEquals(10, order.getQuantity());
-    }
-}
-
-// === ARCHIVO: src/test/java/com/pragma/orders/infrastructure/OrderRepositoryTest.java ===
-package com.pragma.orders.infrastructure;
-
-import com.pragma.orders.domain.Order;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import org.springframework.boot.test.context.SpringBootTest;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.*;
-
-@SpringBootTest
-class OrderRepositoryTest {
-
-    @Mock
-    private OrderRepository orderRepository;
-
-    @InjectMocks
-    private OrderService orderService;
-
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
-
-    @Test
-    void testSaveOrder() {
-        Order order = new Order();
-        order.setCustomerName("John Doe");
-        order.setProductName("Product 1");
-        order.setQuantity(10);
-
-        when(orderRepository.save(order)).thenReturn(order);
-
-        Order savedOrder = orderService.createOrder(order);
-
-        assertNotNull(savedOrder);
-        assertEquals("John Doe", savedOrder.getCustomerName());
-    }
-
-    @Test
-    void testFindAllOrders() {
-        Order order1 = new Order();
-        order1.setCustomerName("John Doe");
-        order1.setProductName("Product 1");
-        order1.setQuantity(10);
-
-        Order order2 = new Order();
-        order2.setCustomerName("Jane Doe");
-        order2.setProductName("Product 2");
-        order2.setQuantity(20);
-
-        when(orderRepository.findAll()).thenReturn(Arrays.asList(order1, order2));
-
-        List<Order> orders = orderService.getAllOrders();
-
-        assertEquals(2, orders.size());
-        assertEquals("John Doe", orders.get(0).getCustomerName());
-        assertEquals("Jane Doe", orders.get(1).getCustomerName());
-    }
-
-    @Test
-    void testFindOrderById() {
-        Order order = new Order();
-        order.setId(1L);
-        order.setCustomerName("John Doe");
-        order.setProductName("Product 1");
-        order.setQuantity(10);
-
-        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
-
-        Order foundOrder = orderService.getOrderById(1L);
-
-        assertNotNull(foundOrder);
-        assertEquals(1L, foundOrder.getId());
-        assertEquals("John Doe", foundOrder.getCustomerName());
-    }
-}
-
-// === ARCHIVO: src/main/java/com/pragma/orders/infrastructure/ExternalServiceClient.java ===
-package com.pragma.orders.infrastructure;
+// === ARCHIVO: src/main/java/com/fintech/transactions/infrastructure/TransactionClient.java ===
+package com.fintech.transactions.infrastructure;
 
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.reactive.function.client.WebClient;
 
 @Component
-public class ExternalServiceClient {
-    private final RestTemplate restTemplate;
+public class TransactionClient {
+    private final WebClient webClient;
 
-    public ExternalServiceClient(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
+    public TransactionClient(WebClient.Builder webClientBuilder) {
+        this.webClient = webClientBuilder.baseUrl("http://localhost:8080/api/transactions").build();
     }
 
-    public String callExternalService() {
-        return restTemplate.getForObject("http://external-service/api", String.class);
+    public String getTransactions() {
+        return webClient.get()
+               .retrieve()
+               .bodyToMono(String.class)
+               .block();
     }
 }
+
 ```

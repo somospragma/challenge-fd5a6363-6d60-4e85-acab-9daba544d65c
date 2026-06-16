@@ -1,15 +1,15 @@
-# Aplicación Práctica de BDD, TDD y DDD en un Microservicio
+# Aplicación de BDD, TDD y DDD en un microservicio
 
-El objetivo de este reto es desarrollar un microservicio que utilice técnicas de BDD (Behavior-Driven Development), TDD (Test-Driven Development) y DDD (Domain-Driven Design) para gestionar pedidos en una tienda en línea. El sistema debe permitir la creación, modificación y cancelación de pedidos, asegurando la integridad y consistencia de los datos.
+El equipo de desarrollo de una empresa fintech está trabajando en un nuevo microservicio para gestionar transacciones financieras. El objetivo es aplicar técnicas de BDD (Behavior Driven Development), TDD (Test Driven Development) y DDD (Domain Driven Design) para garantizar un desarrollo robusto y alineado con las necesidades del negocio. El sistema debe ser capaz de registrar transacciones, validar su integridad y asegurar la consistencia de los datos.
 
 ## Informacion General
 
 | Campo | Valor |
 |-------|-------|
 | **Tema** | Técnicas de desarrollo BDD, TDD y DDD |
-| **Nivel** | junior-l3 |
+| **Nivel** | advanced-l2 |
 | **Tipo** | mixed |
-| **Tiempo estimado** | 8-10 horas |
+| **Tiempo estimado** | 4-6 horas |
 
 ## Fases del Reto
 
@@ -38,84 +38,84 @@ El objetivo de este reto es desarrollar un microservicio que utilice técnicas d
 
 </details>
 
-### Fase 1: Definición de Comportamientos
+### Fase 1: Definición de Requisitos y Especificaciones
 
-**Objetivo:** Identificar y documentar los comportamientos esperados del sistema.
+**Objetivo:** Identificar y documentar los requisitos funcionales y no funcionales del microservicio, utilizando lenguaje de negocio.
+
+**Tiempo estimado:** 1 hora
+
+**Instrucciones:**
+
+- Investiga y documenta los requisitos del negocio para el microservicio de transacciones financieras.
+- Define las especificaciones de comportamiento utilizando lenguaje de negocio.
+
+**Entregable:** Documento con los requisitos y especificaciones de comportamiento en lenguaje de negocio.
+
+<details>
+<summary>Pistas de conocimiento</summary>
+
+- Piensa en cómo describirías las funcionalidades a un usuario no técnico.
+- Considera las restricciones y reglas de negocio que deben ser cumplidas.
+
+</details>
+
+### Fase 2: Implementación de TDD
+
+**Objetivo:** Desarrollar el microservicio utilizando TDD para garantizar la correcta implementación de las funcionalidades.
 
 **Tiempo estimado:** 2 horas
 
 **Instrucciones:**
 
-- Identifica los comportamientos clave del sistema relacionados con la gestión de pedidos.
-- Documenta estos comportamientos utilizando lenguaje de negocio claro y conciso.
+- Escribe pruebas unitarias antes de implementar la funcionalidad.
+- Desarrolla el código necesario para pasar las pruebas.
 
-**Entregable:** Documentación de comportamientos del sistema.
+**Entregable:** Código del microservicio con pruebas unitarias que pasan.
 
 <details>
 <summary>Pistas de conocimiento</summary>
 
-- Piensa en términos de lo que el usuario final espera del sistema.
-- Utiliza lenguaje accesible para stakeholders no técnicos.
+- Recuerda que las pruebas deben ser pequeñas y enfocadas en una funcionalidad específica.
+- Utiliza el ciclo rojo-verde-refactor para desarrollar el código.
 
 </details>
 
-### Fase 2: Desarrollo Guiado por Pruebas
+### Fase 3: Aplicación de DDD
 
-**Objetivo:** Implementar funcionalidades del sistema utilizando TDD.
+**Objetivo:** Aplicar DDD para modelar el dominio y asegurar que el microservicio esté alineado con las necesidades del negocio.
 
-**Tiempo estimado:** 3 horas
+**Tiempo estimado:** 2 horas
 
 **Instrucciones:**
 
-- Escribe pruebas unitarias para cada funcionalidad relacionada con la gestión de pedidos.
-- Implementa el código necesario para pasar las pruebas, siguiendo el ciclo rojo-verde-refactor.
+- Identifica los agregados y entidades del dominio.
+- Modela las relaciones y transiciones entre los agregados y entidades.
 
-**Entregable:** Código funcional que pasa todas las pruebas unitarias.
+**Entregable:** Modelo del dominio y diagrama de relaciones entre agregados y entidades.
 
 <details>
 <summary>Pistas de conocimiento</summary>
 
-- Prioriza la simplicidad y la claridad en tus pruebas.
-- Recuerda refactorizar tu código después de pasar las pruebas.
-
-</details>
-
-### Fase 3: Diseño Guiado por el Dominio
-
-**Objetivo:** Aplicar principios de DDD para modelar el dominio de gestión de pedidos.
-
-**Tiempo estimado:** 3 horas
-
-**Instrucciones:**
-
-- Identifica los agregados, entidades, valores y servicios del dominio.
-- Modela las relaciones y responsabilidades de cada elemento del dominio.
-- Aplica patrones de DDD para garantizar la consistencia y claridad del modelo.
-
-**Entregable:** Modelo de dominio documentado y código que refleja este modelo.
-
-<details>
-<summary>Pistas de conocimiento</summary>
-
-- Piensa en términos de conceptos del negocio, no solo en términos técnicos.
-- Utiliza patrones de DDD para resolver problemas de modelado complejos.
+- Piensa en cómo los diferentes elementos del dominio interactúan entre sí.
+- Considera las transiciones y estados de los agregados y entidades.
 
 </details>
 
 ## Dimensiones Evaluadas
 
-- **queEs**: ¿Qué son los agregados en el contexto de DDD y por qué son importantes?
-- **paraQueSirve**: ¿Cómo te ayudaron las pruebas unitarias a mejorar el diseño del sistema en la fase 2?
-- **comoSeUsa**: ¿Qué patrones de DDD aplicaste para resolver problemas de modelado en la fase 3?
-- **erroresComunes**: ¿Qué errores comunes evitaste al aplicar TDD en la fase 2?
-- **queDecisionesImplica**: ¿Qué decisiones de diseño tomaste en la fase 3 y por qué?
+- **queEs**: ¿Qué es un agregado en el contexto de DDD y cómo se aplica en este microservicio?
+- **paraQueSirve**: ¿Para qué sirve escribir pruebas unitarias antes de implementar la funcionalidad en TDD?
+- **comoSeUsa**: ¿Cómo se usa el ciclo rojo-verde-refactor en TDD para desarrollar el microservicio?
+- **erroresComunes**: ¿Cuáles son los errores comunes al aplicar DDD y cómo los evitarías en este proyecto?
+- **queDecisionesImplica**: ¿Qué decisiones implica modelar el dominio utilizando DDD y cómo afectan al microservicio?
 
 ## Criterios de Evaluacion
 
-- Documentación clara y concisa de comportamientos del sistema.
-- Pruebas unitarias que cubren todas las funcionalidades del sistema.
-- Código que refleja un modelo de dominio consistente y claro.
-- Decisiones de diseño justificadas y documentadas.
+- Documentar los requisitos y especificaciones de comportamiento en lenguaje de negocio.
+- Escribir pruebas unitarias antes de implementar la funcionalidad.
+- Desarrollar el código necesario para pasar las pruebas unitarias.
+- Identificar y modelar los agregados y entidades del dominio.
+- Crear un diagrama de relaciones entre agregados y entidades.
 
 ---
 
